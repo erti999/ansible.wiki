@@ -45,3 +45,5 @@ ansible_project/
           - switchport mode trunk
           - no shutdown
 ```
+В этом примере Ansible подключается к устройствам группы switches
+и применяет конфигурацию интерфейса через модуль ios_config.
