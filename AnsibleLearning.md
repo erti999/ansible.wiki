@@ -13,4 +13,5 @@
 
 `ansible --version`
 
-<img width="964" height="568" alt="install" src="https://github.com/user-attachments/assets/a9f9ef25-6bf0-476f-ac6a-b4c2909d24b7" />
+<img width="964" height="568" alt="install" src="https://github.com/user-attachments/assets/855525a5-99d9-4fa9-9f2a-e9a93e21e314" />
+
