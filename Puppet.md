@@ -30,7 +30,7 @@ puppet_project/
 ```
 
 ## Пример кода Puppet
-```cpp
+```yaml
 class switch_config {
   file { '/etc/network/interfaces':
     ensure  => file,
