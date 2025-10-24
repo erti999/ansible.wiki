@@ -1,5 +1,7 @@
 # Изучение Ansible
 
+## Sprint 1
+
 ## Установка Ansible на своей машине
 Для работы Ansible нужно установить на управляющем и управляемых хостах ssh и python. Сам Ansible нужно установить только на управляющем сервере.
 
@@ -15,3 +17,23 @@
 
 <img width="964" height="568" alt="install" src="https://github.com/user-attachments/assets/855525a5-99d9-4fa9-9f2a-e9a93e21e314" />
 
+
+## Ansible Galaxy
+Ansible Galaxy – это еще один инструмент Ansible, который еще больше упрощает использование этого инструмента. Основная черта Ansible Galaxy – использование ролей. Например, мы говорим, что на определенной группе хостов нужно установить стэк LAMP. И все – все остальные заботы берет на себя Ansible Galaxy.
+
+Команда`ansible-galaxy role init <имя_роли>` создает каталог с именем <имя_роли> в текущем рабочем каталоге, заполненный стандартной структурой ролей, включая:
+- README.md
+- defaults/main.yml
+- files/
+- handlers/main.yml
+- meta/main.yml
+- tasks/main.yml
+- templates/
+- tests/inventory
+- tests/test.yml
+- vars/main.yml
+
+<img width="662" height="357" alt="roleinit" src="https://github.com/user-attachments/assets/10f0e0cb-ee24-4eab-8f1d-7e68cacddb49" />
+
+
+## Отправка изменений на удаленный репозиторий
