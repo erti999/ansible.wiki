@@ -34,6 +34,23 @@ Ansible Galaxy – это еще один инструмент Ansible, кото
 - vars/main.yml
 
 <img width="662" height="357" alt="roleinit" src="https://github.com/user-attachments/assets/10f0e0cb-ee24-4eab-8f1d-7e68cacddb49" />
+<img width="972" height="564" alt="gl" src="https://github.com/user-attachments/assets/51bf7d33-7fb2-4582-9f23-e744489b3176" />
 
 
 ## Отправка изменений на удаленный репозиторий
+
+### Отправка проекта с помощью командной строки
+
+Выполните следующие команды:
+
+- `cd /путь/к/вашему/проекту` (для перехода в папку вашего проекта).
+
+- `git init` (для инициализации Git).
+
+- `git add .` (для добавления всех файлов в область индексации).
+
+- `git commit -m "Initial commit"` (для сохранения изменений с комментарием).
+
+- `git remote add origin <URL_вашего_репозитория>` (для связи удаленного репозитория с локальным).
+
+- `git push -u origin main` (для отправки файлов в удаленный репозиторий).
