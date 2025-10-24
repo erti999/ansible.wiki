@@ -34,7 +34,8 @@ Ansible Galaxy – это еще один инструмент Ansible, кото
 - vars/main.yml
 
 <img width="662" height="357" alt="roleinit" src="https://github.com/user-attachments/assets/10f0e0cb-ee24-4eab-8f1d-7e68cacddb49" />
-<img width="972" height="564" alt="gl" src="https://github.com/user-attachments/assets/51bf7d33-7fb2-4582-9f23-e744489b3176" />
+<img width="660" height="419" alt="fg" src="https://github.com/user-attachments/assets/3c482bb6-3dac-4507-8f2d-6866b4a176d5" />
+
 
 
 ## Отправка изменений на удаленный репозиторий
