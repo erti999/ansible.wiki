@@ -1,8 +1,7 @@
 # Инструменты управления конфигурациями
 
 
-###  [Ansible](./Ansible) ![i](https://github.com/user-attachments/assets/6ba0a67b-d786-45e4-b3da-e8df8fa57f66)
-
+###  [Ansible](./Ansible)
 > Автоматизация настройки сетевых устройств, основанная на SSH и YAML-плейбуках. <br>
 > [Изучение Ansible](./AnsibleLearning)
 
