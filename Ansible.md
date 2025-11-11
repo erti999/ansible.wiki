@@ -17,17 +17,116 @@
 ## Структура проекта Ansible
 ```bash
 ansible_project/
-├── hosts.yml
-├── playbook.yml
-└── roles/
-    └── switch_config/
-        ├── tasks/
-        │   └── main.yml
-        ├── templates/
-        │   └── config_template.j2
-        └── vars/
-            └── main.yml
+├── inventory/
+│   ├── hosts.yml
+│   └── dev.yml
+├── group_vars/
+│   ├── all.yml
+│   ├── web.yml
+│   └── db.yml
+├── host_vars/
+│   ├── ubuntu1.yml
+│   ├── ubuntu2.yml
+│   └── ubuntu3.yml
+├── playbooks/
+│   ├── deploy.yml
+│   ├── install_nginx.yml
+│   └── users.yml
+├── roles/
+│   ├── nginx/
+│   │   ├── tasks/
+│   │   │   └── main.yml
+│   │   ├── templates/
+│   │   │   └── nginx.conf.j2
+│   │   ├── files/
+│   │   ├── vars/
+│   │   │   └── main.yml
+│   │   └── meta/
+│   │       └── main.yml
+│   └── users/
+│       └── tasks/
+│           └── main.yml
+├── ansible.cfg
+└── README.md
 ```
+
+### inventory/
+Это список серверов, с которыми работает Ansible.
+
+`Пример inventory/hosts.yml:`
+```bash
+web:
+  hosts:
+    ubuntu1:
+      ansible_host: 192.168.56.101
+    ubuntu2:
+      ansible_host: 192.168.56.102
+db:
+  hosts:
+    ubuntu3:
+      ansible_host: 192.168.56.103
+```
+
+### group_vars/
+
+Настройки для групп хостов.
+Ansible автоматически применяет их к каждому серверу в группе.
+
+`Пример group_vars/web.yml:`
+```bash
+nginx_port: 80
+app_env: production
+```
+
+### host_vars/
+
+Переменные для конкретного сервера.
+
+`Пример host_vars/ubuntu1.yml:`
+```bash
+hostname: ubuntu1
+nginx_port: 8080
+```
+
+### playbooks/
+
+Здесь лежат основные сценарии (playbooks) — инструкции, что нужно сделать на серверах.
+
+`Пример playbooks/install_nginx.yml:`
+```bash
+- name: Установка и запуск Nginx
+  hosts: web
+  become: yes
+  roles:
+    - nginx
+```
+
+### roles/
+
+Здесь лежат роли, то есть переиспользуемые модули.
+
+`Пример для роли nginx:`
+```bash
+roles/nginx/
+├── tasks/main.yml
+├── templates/nginx.conf.j2
+└── vars/main.yml
+```
+`roles/nginx/tasks/main.yml:`
+```bash
+- name: install nginx
+  apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: start nginx
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+```
+
 
 ## Пример плейбука Ansible
 ```yaml
