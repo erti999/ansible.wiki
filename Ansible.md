@@ -168,3 +168,155 @@ roles/nginx/
 ```
 В этом примере Ansible подключается к устройствам группы switches
 и применяет конфигурацию интерфейса через модуль ios_config.
+
+## Ключевые модули Ansible для работы с сетевым оборудованием
+
+1. ### `ansible.netcommon.cli_command`
+ Это модуль Ansible для выполнения  CLI-команд на сетевых устройствах через прямое подключение по SSH или Telnet.
+
+ **Основное назначение**
+
+ Модуль позволяет отправлять произвольные CLI-команды на сетевые устройства (маршрутизаторы, коммутаторы, фаерволы) и получать их вывод
+
+ **Ключевые особенности**
+
+ -  Не идемпотентен. Он просто выполняет команду. Если вы запустите playbook повторно, команда выполнится снова, даже если она не меняет конфигурацию.
+ -  Не проверяет, нужно ли выполнять команду (состояние). Он всегда её выполняет.
+ -  Возвращает вывод команды в переменную stdout.
+
+ **Пример использования**
+```yaml
+ - name: Выполнить команду show version
+  ansible.netcommon.cli_command:
+    command: show version
+  register: result
+
+ - name: Показать вывод команды
+  debug:
+    var: result.stdout
+```
+
+ **Основные параметры**
+
+ - `command` - одна команда для выполнения
+ - `commands` - список нескольких команд
+ - `prompt` - ожидаемый промпт (необязательно)
+ - `answer` - ответ на промпт (если требуется)
+ - `sendonly` - только отправить команду, не ожидать ответа
+
+2. ### `ansible.netcommon.config`
+ Это модуль Ansible для управления конфигурацией сетевых устройств.
+
+ **Основное назначение**
+
+ Модуль позволяет загружать, сохранять и управлять конфигурацией на сетевых устройствах (маршрутизаторы, коммутаторы, фаерволы).
+
+ **Ключевые особенности**
+
+ -  Загрузка конфигурации из файла или строки
+ -  Сохранение текущей конфигурации
+ -  Сравнение конфигураций (diff)
+ -  Откат изменений при необходимости
+ -  Поддержка разных режимов сохранения
+
+ **Примеры использования**
+
+   **Сохранение конфигурации**
+
+ ```yaml
+   - name: Сохранить текущую конфигурацию
+     ansible.netcommon.config:
+       save_when: modified
+     register: результат
+ ```
+
+  **Загрузка конфигурации из файла**
+
+ ```yaml
+   - name: Загрузить конфигурацию из файла
+     ansible.netcommon.config:
+       src: "configs/{{ inventory_hostname }}.cfg"
+       backup: yes
+ ```
+
+  **Загрузка конфигурации из строки**
+
+ ```yaml
+   - name: Настроить NTP сервер
+     ansible.netcommon.config:
+       lines:
+         - ntp server 10.1.1.1
+       parents: ntp
+ ```
+
+ **Основные параметры**
+ - `src` - путь к файлу конфигурации
+ - `lines` - список команд для применения
+ - `parents` - родительские команды для иерархической конфигурации
+ - `backup` - создавать ли backup текущей конфигурации (yes/no)
+ - `save_when` - когда сохранять конфигурацию:
+    - `always` - всегда
+    - `modified` - только при изменениях
+    - `never` - никогда
+
+3. ### `ansible.netcommon.network_cli`
+ Это подключение (connection plugin) Ansible для работы с сетевыми устройствами через CLI.
+
+ **Основное назначение**
+
+ Обеспечивает подключение и управление сетевыми устройствами через SSH или Telnet, заменяя стандартное ssh-подключение для сетевого оборудования.
+
+ **Ключевые особенности**
+ -  Специализирован для сетевых устройств (не для серверов)
+ -  Работает через CLI (командную строку)
+ -  Поддерживает разные протоколы: SSH, Telnet
+ -  Автоматическое управление сессиями
+
+ **Примеры настройки**
+
+ **В инвентаризации (inventory)**
+ ```
+ [network_switches]
+ switch01.example.com
+ switch02.example.com
+
+ [network_switches:vars]
+ ansible_connection=ansible.netcommon.network_cli
+ ansible_network_os=cisco.ios.ios
+ ansible_user=admin
+ ansible_ssh_pass=password
+ ```
+
+ **В group_vars/all.yml**
+ ```yaml
+ ---
+ ansible_connection: ansible.netcommon.network_cli
+ ansible_network_os: cisco.ios.ios
+ ansible_user: admin
+ ansible_ssh_pass: "{{ vault_ssh_password }}"
+ ansible_become: yes
+ ansible_become_method: enable
+ ansible_become_password: "{{ vault_enable_password }}"
+ ```
+
+ **В плейбуке**
+ ```yaml
+   - name: Настройка сетевых устройств
+     hosts: network_switches
+     gather_facts: no
+     connection: ansible.netcommon.network_cli
+     vars:
+       ansible_network_os: cisco.ios.ios
+ ```
+ 
+ **Основные параметры**
+ - `ansible_connection` - тип подключения (ansible.netcommon.network_cli)
+ - `ansible_network_os` - тип сетевой ОС:
+    - `cisco.ios.ios` - Cisco IOS
+    - `junipernetworks.junos.junos` - Juniper JunOS
+    - `arista.eos.eos` - Arista EOS
+    - и другие
+ - `ansible_user` - имя пользователя
+ - `ansible_ssh_pass` - пароль SSH
+ - `ansible_become` - включать ли привилегированный режим
+ - `ansible_become_method` - метод повышения прав (enable для Cisco)
