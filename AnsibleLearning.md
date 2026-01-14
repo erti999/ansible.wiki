@@ -62,16 +62,23 @@ Ansible Galaxy – это инструмент Ansible, который еще б
 
 Чтобы подключиться к коммутатору через Ansible, нужно настроить inventory-файл с IP-адресами коммутаторов и учетными данными, а затем использовать специализированные модули (например, ios_command, ios_config) и переменные (например, для перехода в привилегированный режим с помощью enable).
 
-<img width="770" height="440" alt="Снимок экрана 2026-01-14 в 12 45 50 AM" src="https://github.com/user-attachments/assets/93f84449-7307-469e-ba31-dfcf21d8bf59" />
+<img width="935" height="581" alt="Снимок экрана 2026-01-14 в 12 45 50 AM" src="https://github.com/user-attachments/assets/93f84449-7307-469e-ba31-dfcf21d8bf59" />
 
 
 ### Плейбук, который собирает и выводит базовую информацию с устройств.
 
+Плейбук, который использует модуль `ios_command` для выполнения команды `show version` на устройствах. Он парсит вывод и извлекает ключевую информацию: серийный номер, версию IOS, IP коммутатора и время его работы.
+<img width="773" height="567" alt="Снимок экрана 2026-01-14 в 8 04 28 PM" src="https://github.com/user-attachments/assets/a019d9a7-5e89-40de-b65d-182a6d833cf9" />
+
+Результат:
 <img width="935" height="581" alt="Снимок экрана 2026-01-14 в 6 46 04 PM" src="https://github.com/user-attachments/assets/7bb09a8c-2dc4-4190-982d-8c3e1469062a" />
 
 
 ### Плейбук, который выполняет резервное копирование конфигурации и сохраняет ее в папку
 
-<img width="935" height="581" alt="Снимок экрана 2026-01-14 в 7 38 44 PM" src="https://github.com/user-attachments/assets/d19085ed-952e-44cc-96a1-9ea02e4f59d6" />
+Плейбук для автоматического бэкапа конфигурации коммутаторов. Он подключается к каждому устройству, получает текущую конфигурацию `running-config`, затем сохраняет их в локальную папку `backups/`. Для каждого коммутатора создается файл: с running-конфигурацией. Папка backups создается автоматически при первом запуске.
+<img width="773" height="558" alt="Снимок экрана 2026-01-14 в 8 09 13 PM" src="https://github.com/user-attachments/assets/b1138c7f-e19c-4f70-964c-c39dfd63ce3a" />
 
+Результат:
+<img width="935" height="581" alt="Снимок экрана 2026-01-14 в 7 38 44 PM" src="https://github.com/user-attachments/assets/d19085ed-952e-44cc-96a1-9ea02e4f59d6" />
 <img width="963" height="434" alt="Снимок экрана 2026-01-14 в 7 40 15 PM" src="https://github.com/user-attachments/assets/6d70c1aa-7ed4-45d6-83fc-199597a37695" />
